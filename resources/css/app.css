@@ -2,8 +2,82 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Alata', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-warm-ivory: #f7f0e5;
+    --color-terracotta: #c65d3a;
+    --color-burnt-orange: #e4773f;
+    --color-deep-brown: #392820;
+    --color-golden-yellow: #e9b949;
+    --color-olive-green: #727b4b;
+    --color-soft-sand: #e8dccb;
+    --color-warm-gray: #8b8178;
+    --color-dark-charcoal: #292522;
+
+    --color-primary: #9f4120;
+    --color-primary-container: #ffdbd0;
+    --color-on-primary-container: #3a0b00;
+    --color-secondary: #5a6235;
+    --color-secondary-container: #dee8af;
+    --color-on-secondary-container: #181e00;
+    --color-tertiary: #795900;
+    --color-tertiary-container: #ffdf9e;
+    --color-on-tertiary-container: #261a00;
+    --color-surface-container-high: #efe5d6;
+    --color-on-surface-variant: #56433a;
+    --color-outline: #8b8178;
+    --color-outline-variant: #d6c7b6;
+    --color-error: #ba1a1a;
+}
+
+@layer components {
+    .form-label {
+        @apply mb-2 block font-display text-sm font-semibold text-deep-brown;
+    }
+
+    .form-input {
+        @apply w-full rounded-lg border border-outline bg-warm-ivory px-4 py-2.5 font-body text-base text-deep-brown placeholder:text-warm-gray focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 focus:outline-none;
+    }
+
+    .form-error {
+        @apply mt-1.5 block font-body text-sm text-error;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-terracotta px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-primary;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-outline bg-white px-5 py-2.5 font-display text-sm font-semibold text-deep-brown transition hover:border-terracotta hover:text-terracotta;
+    }
+
+    .admin-th {
+        @apply px-4 py-3 text-left font-mono text-[11px] font-medium tracking-wider text-deep-brown uppercase;
+    }
+
+    .admin-td {
+        @apply px-4 py-3.5 align-middle font-body text-sm text-deep-brown;
+    }
+}
+
+@layer base {
+    body {
+        background-color: var(--color-warm-ivory);
+        color: var(--color-deep-brown);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background-color: var(--color-terracotta);
+        color: #ffffff;
+    }
 }
