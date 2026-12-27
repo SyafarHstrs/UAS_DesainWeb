@@ -15,10 +15,10 @@ class ContactController extends Controller
     {
         return view('contact', [
             'contact' => Setting::getGroup('contact', [
-                'address' => '[Alamat Kampus Placeholder]',
-                'email' => '[Email Resmi Placeholder]',
-                'phone' => '[Nomor Telepon Placeholder]',
-                'map_label' => '[Embed Peta Lokasi Placeholder]',
+                'address' => 'Lorem Ipsum',
+                'email' => 'arunika@arunika.ac.id',
+                'phone' => '081234567890',
+                'map_label' => 'Lorem Ipsum',
             ]),
         ]);
     }

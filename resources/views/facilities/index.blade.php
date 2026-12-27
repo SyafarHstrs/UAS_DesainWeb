@@ -5,7 +5,7 @@
 @section('content')
     <x-page-hero
         eyebrow="Lingkungan Akademik"
-        title="Fasilitas Kampus &amp; Riset"
+        title="Fasilitas Kampus & Riset"
         text="Sarana pembelajaran, ruang kolaborasi peneliti, perpustakaan digital, dan auditorium seminar berstandar akademik."
         image="images/design/campus.jpg"
         image-alt=""
