@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Seminar — CMS Arunika Pascasarjana</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F0E5',
+        'terracotta': '#C65D3A',
+        'burnt-orange': '#E4773F',
+        'deep-brown': '#392820',
+        'golden-yellow': '#E9B949',
+        'olive-green': '#727B4B',
+        'white': '#FFFFFF',
+        'soft-sand': '#E8DCCB',
+        'warm-gray': '#8B8178',
+        'dark-charcoal': '#292522',
+        'primary': '#9F4120',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBD0',
+        'on-primary-container': '#3A0B00',
+        'secondary': '#5A6235',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DEE8AF',
+        'on-secondary-container': '#181E00',
+        'tertiary': '#795900',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDF9E',
+        'on-tertiary-container': '#261A00',
+        'surface': '#F7F0E5',
+        'on-surface': '#392820',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#E8DCCB',
+        'surface-container-high': '#EFE5D6',
+        'on-surface-variant': '#56433A',
+        'outline': '#8B8178',
+        'outline-variant': '#D6C7B6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#424A20',
+        'on-success': '#FFFFFF',
+        'warning': '#795900',
+        'on-warning': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 bg-deep-brown text-warm-ivory flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-3 px-2 py-2 border-b border-dark-charcoal">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-white font-headline text-title-md">A</div>
+          <div><span class="font-headline text-title-md text-white block leading-none">ARUNIKA</span><span class="font-label text-label-sm text-golden-yellow uppercase">Portal CMS</span></div>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="../15-admin-dashboard/DashboardOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal font-headline text-label-lg"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Dashboard</span></a>
+          <a href="../16-admin-seminar/ManajemenSeminar.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-white font-headline text-label-lg"><span class="material-symbols-outlined text-title-md">event</span><span>Seminar</span></a>
+          <a href="../18-admin-berita/ManajemenBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal font-headline text-label-lg"><span class="material-symbols-outlined text-title-md">newspaper</span><span>Berita</span></a>
+          <a href="../21-admin-program-studi/ManajemenProgramStudi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal font-headline text-label-lg"><span class="material-symbols-outlined text-title-md">school</span><span>Program Studi</span></a>
+          <a href="../22-admin-pengumuman/ManajemenPengumuman.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal font-headline text-label-lg"><span class="material-symbols-outlined text-title-md">campaign</span><span>Pengumuman</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-container border-b border-outline-variant px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">CMS / Seminar / Form Seminar</span>
+        <a href="../16-admin-seminar/ManajemenSeminar.html" class="font-headline text-label-lg text-primary hover:underline">← Kembali</a>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-4xl">
+        <h1 class="font-headline text-headline-md text-on-surface mb-gutter-lg">Tambah / Edit Seminar</h1>
+        <form class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Judul Seminar</span><input type="text" placeholder="Masukkan judul seminar" class="rounded-sm border border-outline bg-surface px-3 py-2.5"></label>
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Slug URL</span><input type="text" placeholder="kolokium-riset-transisi-energi" class="rounded-sm border border-outline bg-surface px-3 py-2.5 font-label text-body-sm"></label>
+          </div>
+          <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Deskripsi Lengkap</span><textarea rows="4" placeholder="Tuliskan deskripsi agenda seminar..." class="rounded-sm border border-outline bg-surface px-3 py-2.5"></textarea></label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Kategori</span><select class="rounded-sm border border-outline bg-surface px-3 py-2.5"><option>Kolokium Riset</option><option>Kuliah Tamu</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Jenjang</span><select class="rounded-sm border border-outline bg-surface px-3 py-2.5"><option>S2 &amp; S3</option><option>Magister (S2)</option><option>Doktor (S3)</option></select></label>
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Status Publikasi</span><select class="rounded-sm border border-outline bg-surface px-3 py-2.5"><option>Dipublikasikan</option><option>Draft</option></select></label>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Pembicara</span><input type="text" placeholder="Nama lengkap &amp; gelar pembicara" class="rounded-sm border border-outline bg-surface px-3 py-2.5"></label>
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Lokasi</span><input type="text" placeholder="Auditorium Utama Arunika" class="rounded-sm border border-outline bg-surface px-3 py-2.5"></label>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Tanggal</span><input type="date" class="rounded-sm border border-outline bg-surface px-3 py-2.5"></label>
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Jam Mulai</span><input type="time" class="rounded-sm border border-outline bg-surface px-3 py-2.5"></label>
+            <label class="flex flex-col gap-1"><span class="font-headline text-label-lg">Jam Selesai</span><input type="time" class="rounded-sm border border-outline bg-surface px-3 py-2.5"></label>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-headline text-label-lg">Upload Poster Seminar</span>
+            <div class="border-2 border-dashed border-outline-variant rounded p-gutter-lg text-center bg-surface">
+              <span class="material-symbols-outlined text-headline-md text-on-surface-variant">upload_file</span>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Pilih berkas JPG/PNG (maks. 5 MB)</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded bg-primary text-on-primary font-headline text-label-lg hover:bg-deep-brown">Simpan Seminar</button>
+            <a href="../16-admin-seminar/ManajemenSeminar.html" class="px-6 py-2.5 rounded border border-outline text-on-surface font-headline text-label-lg hover:bg-surface-container-low">Batal</a>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
