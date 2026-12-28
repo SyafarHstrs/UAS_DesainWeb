@@ -39,7 +39,7 @@
                     <dl class="mt-6 space-y-5 text-sm">
                         <div><dt class="font-mono text-[11px] tracking-wider text-white/60 uppercase">Tanggal</dt><dd class="mt-1.5 font-display text-base font-bold">{{ App\Support\IndonesianDate::format($seminar->event_date) }}</dd></div>
                         <div><dt class="font-mono text-[11px] tracking-wider text-white/60 uppercase">Waktu</dt><dd class="mt-1.5 font-display text-base font-bold">{{ trim(($seminar->event_time ? substr($seminar->event_time, 0, 5) : '') . ($seminar->event_time && $seminar->event_end_time ? ' – ' : '') . ($seminar->event_end_time ? substr($seminar->event_end_time, 0, 5) : '')) ?: '-' }} {{ $seminar->event_time ? 'WIB' : '' }}</dd></div>
-                        <div><dt class="font-mono text-[11px] tracking-wider text-white/60 uppercase">Pembicara</dt><dd class="mt-1.5 font-body text-base">{{ $seminar->speaker ?: '[Nama Pembicara Placeholder]' }}</dd></div>
+                        <div><dt class="font-mono text-[11px] tracking-wider text-white/60 uppercase">Pembicara</dt><dd class="mt-1.5 font-body text-base">{{ $seminar->speaker ?: 'Tim Akademik Arunika Pascasarjana' }}</dd></div>
                         <div><dt class="font-mono text-[11px] tracking-wider text-white/60 uppercase">Lokasi</dt><dd class="mt-1.5 font-body text-base">{{ $seminar->location ?: '-' }}</dd></div>
                         <div><dt class="font-mono text-[11px] tracking-wider text-white/60 uppercase">Jenjang Program</dt><dd class="mt-1.5 font-body text-base">{{ $seminar->degree_label }}</dd></div>
                         @if ($seminar->category)
@@ -49,7 +49,7 @@
                     @if ($seminar->registration_url)
                         <a href="{{ $seminar->registration_url }}" target="_blank" rel="noopener" class="mt-7 block rounded-lg bg-burnt-orange px-5 py-3.5 text-center font-display text-sm font-semibold text-white transition hover:bg-terracotta">Konfirmasi Kehadiran</a>
                     @else
-                        <span class="mt-7 block cursor-not-allowed rounded-lg bg-burnt-orange/60 px-5 py-3.5 text-center font-display text-sm font-semibold text-white/80" aria-disabled="true">Konfirmasi Kehadiran</span>
+                        <a href="{{ route('contact.show') }}" class="mt-7 block rounded-lg bg-burnt-orange px-5 py-3.5 text-center font-display text-sm font-semibold text-white transition hover:bg-terracotta">Konfirmasi Kehadiran</a>
                     @endif
                 </section>
 

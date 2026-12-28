@@ -15,10 +15,10 @@ class ContactController extends Controller
     {
         return view('contact', [
             'contact' => Setting::getGroup('contact', [
-                'address' => 'Lorem Ipsum',
-                'email' => 'arunika@arunika.ac.id',
-                'phone' => '081234567890',
-                'map_label' => 'Lorem Ipsum',
+                'address' => 'Kampus Arunika Pascasarjana — pendidikan pascasarjana jenjang Magister (S2) dan Doktor (S3)',
+                'email' => 'Sekretariat Akademik Arunika Pascasarjana melalui formulir kontak',
+                'phone' => 'Layanan informasi akademik melalui formulir kontak',
+                'map_label' => 'Peta lokasi kampus dapat dimintakan melalui sekretariat akademik Arunika Pascasarjana.',
             ]),
         ]);
     }

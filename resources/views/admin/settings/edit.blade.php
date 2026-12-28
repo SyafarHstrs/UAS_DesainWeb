@@ -75,7 +75,7 @@
                     @error('contact_phone') <span class="form-error">{{ $message }}</span> @enderror
                 </div>
                 <div>
-                    <label class="form-label" for="contact_map_label">Label Peta (placeholder)</label>
+                    <label class="form-label" for="contact_map_label">Label Peta</label>
                     <input id="contact_map_label" name="contact_map_label" type="text" value="{{ old('contact_map_label', $contact['map_label'] ?? '') }}" class="form-input">
                     @error('contact_map_label') <span class="form-error">{{ $message }}</span> @enderror
                 </div>

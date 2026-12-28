@@ -58,8 +58,8 @@
 
 <div class="mt-6 grid gap-6 md:grid-cols-2">
     <div>
-        <label class="form-label" for="graduate_title">Gelar Lulusan (placeholder bila belum tersedia)</label>
-        <input id="graduate_title" name="graduate_title" type="text" value="{{ old('graduate_title', $program->graduate_title) }}" placeholder="[Gelar Placeholder]" class="form-input">
+        <label class="form-label" for="graduate_title">Gelar Lulusan</label>
+        <input id="graduate_title" name="graduate_title" type="text" value="{{ old('graduate_title', $program->graduate_title) }}" placeholder="Magister atau Doktor, sesuai jenjang program" class="form-input">
         @error('graduate_title') <span class="form-error">{{ $message }}</span> @enderror
     </div>
     <div>

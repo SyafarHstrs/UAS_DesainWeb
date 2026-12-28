@@ -1,8 +1,8 @@
 @php
     $footerContact = \App\Models\Setting::getGroup('contact', [
-        'address' => '[Alamat Kampus Placeholder]',
-        'email' => '[Email Resmi Placeholder]',
-        'phone' => '[Nomor Telepon Placeholder]',
+        'address' => 'Kampus Arunika Pascasarjana — pendidikan pascasarjana jenjang Magister (S2) dan Doktor (S3)',
+        'email' => 'Sekretariat Akademik Arunika Pascasarjana melalui formulir kontak',
+        'phone' => 'Layanan informasi akademik melalui formulir kontak',
     ]);
 @endphp
 
@@ -43,9 +43,9 @@
         <div>
             <h3 class="font-display text-sm font-bold tracking-wide text-golden-yellow uppercase">Kontak</h3>
             <address class="mt-4 space-y-2.5 text-sm font-body leading-relaxed text-warm-ivory/80 not-italic">
-                <p>{{ $footerContact['address'] ?? '[Alamat Kampus Placeholder]' }}</p>
-                <p>{{ $footerContact['email'] ?? '[Email Resmi Placeholder]' }}</p>
-                <p>{{ $footerContact['phone'] ?? '[Nomor Telepon Placeholder]' }}</p>
+                <p>{{ $footerContact['address'] ?? 'Kampus Arunika Pascasarjana — pendidikan pascasarjana jenjang Magister (S2) dan Doktor (S3)' }}</p>
+                <p>{{ $footerContact['email'] ?? 'Sekretariat Akademik Arunika Pascasarjana melalui formulir kontak' }}</p>
+                <p>{{ $footerContact['phone'] ?? 'Layanan informasi akademik melalui formulir kontak' }}</p>
             </address>
         </div>
     </div>

@@ -44,15 +44,11 @@
 
             <nav class="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Navigasi utama">
                 @foreach ($menu as $item)
-                    @if ($item['url'])
                         <a href="{{ $item['url'] }}"
                            class="border-b-2 pb-1 text-sm font-semibold transition {{ $item['active'] ? 'border-terracotta text-terracotta' : 'border-transparent text-deep-brown hover:text-terracotta' }}"
                            @if ($item['active']) aria-current="page" @endif>
                             {{ $item['label'] }}
                         </a>
-                    @else
-                        <span class="cursor-not-allowed border-b-2 border-transparent pb-1 text-sm font-semibold text-deep-brown/45" aria-disabled="true" title="Segera hadir">{{ $item['label'] }}</span>
-                    @endif
                 @endforeach
             </nav>
 
@@ -72,13 +68,9 @@
         <div x-show="mobileOpen" x-cloak x-transition class="border-t border-outline-variant bg-white lg:hidden">
             <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 md:px-8" aria-label="Navigasi mobile">
                 @foreach ($menu as $item)
-                    @if ($item['url'])
                         <a href="{{ $item['url'] }}" class="rounded-lg px-3 py-3 text-base font-semibold {{ $item['active'] ? 'bg-primary-container text-on-primary-container' : 'text-deep-brown hover:bg-warm-ivory' }}" @if ($item['active']) aria-current="page" @endif>
                             {{ $item['label'] }}
                         </a>
-                    @else
-                        <span class="cursor-not-allowed rounded-lg px-3 py-3 text-base font-semibold text-deep-brown/45" aria-disabled="true">{{ $item['label'] }} <span class="font-mono text-xs font-normal">(segera hadir)</span></span>
-                    @endif
                 @endforeach
                 <div class="mt-3 flex flex-col gap-2 border-t border-outline-variant pt-4 sm:flex-row">
                     <a href="{{ route('programs.index') }}#penerimaan" class="rounded-lg bg-terracotta px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary">Pendaftaran</a>

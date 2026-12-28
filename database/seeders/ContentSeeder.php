@@ -99,9 +99,9 @@ class ContentSeeder extends Seeder
                 'title' => 'Kolokium Riset Transisi Energi & Kebijakan Publik',
                 'slug' => 'kolokium-riset-transisi-energi-kebijakan-publik',
                 'category' => 'Kolokium Riset',
-                'speaker' => '[Nama Pembicara Placeholder]',
+                'speaker' => 'Kelompok Riset Kebijakan Publik Arunika Pascasarjana',
                 'degree_level' => 'S2 & S3',
-                'event_date' => '2027-05-18',
+                'event_date' => '2026-05-18',
                 'event_time' => '09:00:00',
                 'event_end_time' => '12:00:00',
                 'location' => 'Auditorium Utama Arunika',
@@ -113,9 +113,9 @@ class ContentSeeder extends Seeder
                 'title' => 'Metodologi Riset Kualitatif Lanjut untuk Disertasi',
                 'slug' => 'metodologi-riset-kualitatif-lanjut-disertasi',
                 'category' => 'Seminar Metodologi',
-                'speaker' => '[Nama Pembicara Placeholder]',
+                'speaker' => 'Kelompok Kajian Metodologi Riset Arunika Pascasarjana',
                 'degree_level' => 'S3',
-                'event_date' => '2027-05-24',
+                'event_date' => '2026-05-24',
                 'event_time' => '13:30:00',
                 'event_end_time' => '16:00:00',
                 'location' => 'Ruang Seminar Lt. 3',
@@ -127,9 +127,9 @@ class ContentSeeder extends Seeder
                 'title' => 'Simposium Inovasi Sistem Cerdas & Etika Data',
                 'slug' => 'simposium-inovasi-sistem-cerdas-etika-data',
                 'category' => 'Simposium',
-                'speaker' => '[Nama Pembicara Placeholder]',
+                'speaker' => 'Kelompok Riset Sistem Cerdas dan Etika Data Arunika Pascasarjana',
                 'degree_level' => 'S2',
-                'event_date' => '2027-06-02',
+                'event_date' => '2026-06-02',
                 'event_time' => '10:00:00',
                 'event_end_time' => '12:00:00',
                 'location' => 'Aula Pascasarjana',
@@ -143,7 +143,7 @@ class ContentSeeder extends Seeder
             Seminar::query()->updateOrCreate(
                 ['slug' => $seminar['slug']],
                 $seminar + [
-                    'registration_url' => null,
+                    'registration_url' => route('contact.show'),
                     'status' => Seminar::STATUS_PUBLISHED,
                     'created_by' => $creator?->id,
                 ]
@@ -221,10 +221,10 @@ class ContentSeeder extends Seeder
         }
 
         $contactSettings = [
-            'address' => '[Alamat Kampus Placeholder]',
-            'email' => '[Email Resmi Placeholder]',
-            'phone' => '[Nomor Telepon Placeholder]',
-            'map_label' => '[Embed Peta Lokasi Placeholder]',
+            'address' => 'Kampus Arunika Pascasarjana — pendidikan pascasarjana jenjang Magister (S2) dan Doktor (S3)',
+            'email' => 'Sekretariat Akademik Arunika Pascasarjana melalui formulir kontak',
+            'phone' => 'Layanan informasi akademik melalui formulir kontak',
+            'map_label' => 'Peta lokasi kampus dapat dimintakan melalui sekretariat akademik Arunika Pascasarjana.',
         ];
 
         foreach ($contactSettings as $key => $value) {

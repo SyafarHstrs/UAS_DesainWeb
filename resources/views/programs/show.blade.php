@@ -96,15 +96,15 @@
                             <dd class="font-display font-bold">{{ $program['duration'] }}</dd>
                         </div>
                         <div class="flex items-baseline justify-between gap-4 border-b border-outline-variant pb-3">
-                            <dt class="font-body text-on-surface-variant">Status</dt>
-                            <dd class="font-display text-right font-bold">[Akreditasi Placeholder]</dd>
+                            <dt class="font-body text-on-surface-variant">Kategori Program</dt>
+                            <dd class="font-display text-right font-bold">Program Pascasarjana</dd>
                         </div>
                         <div class="flex items-baseline justify-between gap-4">
                             <dt class="font-body text-on-surface-variant">Gelar Lulusan</dt>
                             <dd class="font-display text-right font-bold">{{ $program['graduate_title'] }}</dd>
                         </div>
                     </dl>
-                    <span class="mt-6 block cursor-not-allowed rounded-lg bg-terracotta/70 px-5 py-3 text-center text-sm font-semibold text-white/85" aria-disabled="true" title="Segera hadir">Ajukan Pendaftaran</span>
+                    <a href="{{ route('contact.show') }}" class="mt-6 block rounded-lg bg-terracotta px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary">Konsultasi Pendaftaran</a>
                 </article>
 
                 <article class="rounded-xl border border-outline-variant bg-soft-sand p-6">

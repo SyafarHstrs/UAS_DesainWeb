@@ -49,5 +49,7 @@
         text="Persiapkan dokumen akademik, proposal riset awal, dan surat rekomendasi sesuai ketentuan jalur seleksi Magister (S2) maupun Doktor (S3)."
         tone="deep-brown"
         primary-label="Konsultasi Admisi"
-        secondary-label="Jadwal Seleksi" />
+        :primary-url="route('contact.show')"
+        secondary-label="Jadwal Seleksi"
+        :secondary-url="route('announcements.index')" />
 @endsection

@@ -19,6 +19,18 @@ class AdminAccessTest extends TestCase
             ->assertOk();
     }
 
+    public function test_admin_pages_do_not_render_double_encoded_ampersands(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        foreach ([route('cms.dashboard'), route('cms.programs.index'), route('cms.settings.edit')] as $url) {
+            $this->actingAs($admin)
+                ->get($url)
+                ->assertOk()
+                ->assertDontSee('&amp;amp;');
+        }
+    }
+
     public function test_editor_gets_403_on_user_management(): void
     {
         $editor = User::factory()->editor()->create();

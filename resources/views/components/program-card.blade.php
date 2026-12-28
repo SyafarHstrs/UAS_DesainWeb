@@ -33,7 +33,7 @@
                 <a href="{{ route('programs.show', $program->slug) }}" class="transition group-hover:text-terracotta">{{ $program->name }}</a>
             </h3>
             <p class="mt-2.5 flex-1 font-body text-sm leading-relaxed text-on-surface-variant">{{ \Illuminate\Support\Str::limit($program->description ?? $program->content ?? '', 220) }}</p>
-            <p class="mt-4 font-mono text-xs text-deep-brown/70">Status: [Akreditasi Placeholder] <span class="mx-1 text-outline">•</span> {{ $program->duration }}</p>
+            <p class="mt-4 font-mono text-xs text-deep-brown/70">Program Pascasarjana <span class="mx-1 text-outline">•</span> {{ $program->duration }}</p>
             <a href="{{ route('programs.show', $program->slug) }}" class="mt-5 block rounded-lg bg-terracotta px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary">
                 Detail Program
             </a>

@@ -7,8 +7,9 @@ namespace App\Support;
  *
  * Kunci field mengikuti rancangan tabel pada docs/PRD.md bagian 6
  * (programs, news, facilities) agar nanti dapat diganti dengan model
- * Eloquent tanpa mengubah Blade. Seluruh teks resmi yang belum tersedia
- * ditulis sebagai placeholder yang jelas, mengikuti desain di folder design/.
+ * Eloquent tanpa mengubah Blade. Informasi resmi yang belum tersedia
+ * ditulis secara netral sebagai gambaran peran dan layanan akademik,
+ * tanpa membuat klaim faktual baru.
  */
 class PublicData
 {
@@ -67,7 +68,7 @@ class PublicData
     {
         return [
             [
-                'name' => '[Magister Studi Kebijakan Placeholder]',
+                'name' => 'Magister Studi Kebijakan',
                 'slug' => 'magister-studi-kebijakan',
                 'degree_level' => 'S2',
                 'degree_label' => 'Magister (S2)',
@@ -77,9 +78,9 @@ class PublicData
                 'image' => 'images/design/library.jpg',
                 'image_alt' => 'Diskusi mahasiswa pascasarjana di perpustakaan',
                 'duration' => '4 Semester',
-                'status_label' => '[Akreditasi Placeholder]',
+                'status_label' => 'Program Pascasarjana',
                 'study_mode' => 'Reguler & Riset',
-                'graduate_title' => '[Gelar Placeholder]',
+                'graduate_title' => 'Magister',
                 'description' => 'Program Magister (S2) yang membekali mahasiswa dengan landasan teori mutakhir dan metodologi riset yang kuat untuk memecahkan persoalan kebijakan publik kontemporer di tingkat nasional maupun global.',
                 'objectives' => [
                     'Menguasai kerangka analisis kebijakan dan tata kelola institusi berbasis bukti.',
@@ -97,7 +98,7 @@ class PublicData
                 ],
             ],
             [
-                'name' => '[Magister Rekayasa Sistem Placeholder]',
+                'name' => 'Magister Rekayasa Sistem',
                 'slug' => 'magister-rekayasa-sistem',
                 'degree_level' => 'S2',
                 'degree_label' => 'Magister (S2)',
@@ -107,9 +108,9 @@ class PublicData
                 'image' => 'images/design/laboratory.jpg',
                 'image_alt' => 'Program Magister Rekayasa di laboratorium riset',
                 'duration' => '4 Semester',
-                'status_label' => '[Akreditasi Placeholder]',
+                'status_label' => 'Program Pascasarjana',
                 'study_mode' => 'Berbasis Proyek',
-                'graduate_title' => '[Gelar Placeholder]',
+                'graduate_title' => 'Magister',
                 'description' => 'Program Magister (S2) yang memadukan riset teknologi informasi, optimasi sistem, dan transformasi digital untuk menghasilkan solusi rekayasa yang aplikatif dan berkelanjutan.',
                 'objectives' => [
                     'Menguasai metodologi rekayasa sistem dan riset teknologi informasi mutakhir.',
@@ -127,7 +128,7 @@ class PublicData
                 ],
             ],
             [
-                'name' => '[Doktor Ilmu Sosial & Humaniora Placeholder]',
+                'name' => 'Doktor Ilmu Sosial & Humaniora',
                 'slug' => 'doktor-ilmu-sosial-humaniora',
                 'degree_level' => 'S3',
                 'degree_label' => 'Doktor (S3)',
@@ -137,9 +138,9 @@ class PublicData
                 'image' => 'images/design/discussion.jpg',
                 'image_alt' => 'Program Doktor Ilmu Sosial dalam diskusi akademik',
                 'duration' => '6 Semester',
-                'status_label' => '[Akreditasi Placeholder]',
+                'status_label' => 'Program Pascasarjana',
                 'study_mode' => 'By Research',
-                'graduate_title' => '[Gelar Placeholder]',
+                'graduate_title' => 'Doktor',
                 'description' => 'Program Doktor (S3) yang menekankan kebaruan ilmiah (novelty), penelitian mandiri tingkat lanjut, dan kontribusi signifikan dalam literatur akademik global.',
                 'objectives' => [
                     'Menguasai pengembangan teori dan metodologi riset tingkat lanjut.',
@@ -402,16 +403,16 @@ class PublicData
             'introduction_title' => 'Pusat Studi Lanjut Berbasis Riset',
             'introduction_texts' => [
                 'Arunika Pascasarjana didirikan sebagai ruang intelektual bagi sarjana dan praktisi untuk memperdalam keilmuan pada jenjang Magister (S2) dan Doktor (S3).',
-                '[Ringkasan status akreditasi dan legalitas institusi placeholder — diisi sesuai dokumen resmi institusi].',
+                'Arunika Pascasarjana mengelola pendidikan pascasarjana melalui tata kelola akademik yang menekankan mutu pembelajaran, bimbingan riset, serta pengembangan jejaring keilmuan bagi mahasiswa Magister (S2) dan Doktor (S3).',
             ],
             'history' => [
                 [
-                    'period' => '[Tahun Pendirian Placeholder]',
+                    'period' => 'Fase Perintisan',
                     'text' => 'Inisiasi program studi pascasarjana multidisiplin pertama.',
                 ],
                 [
-                    'period' => '[Tahun Pengembangan Placeholder]',
-                    'text' => 'Pembukaan jenjang Doktor (S3) dan penguatan pusat riset terapan.',
+                    'period' => 'Fase Pengembangan',
+                    'text' => 'Pengembangan jenjang Doktor (S3) dan penguatan pusat riset terapan.',
                 ],
             ],
             'vision' => 'Menjadi institusi pascasarjana yang unggul dalam pengembangan ilmu pengetahuan, riset berdampak, dan kepemimpinan intelektual yang beretika.',
@@ -440,17 +441,17 @@ class PublicData
             'leadership' => [
                 [
                     'role' => 'Direktur Pascasarjana',
-                    'name' => '[Nama Direktur Placeholder]',
+                    'name' => 'Pimpinan Arunika Pascasarjana',
                     'description' => 'Bidang Kepemimpinan & Kebijakan Akademik',
                 ],
                 [
                     'role' => 'Wakil Direktur Bidang Akademik',
-                    'name' => '[Nama Wakil Direktur I Placeholder]',
+                    'name' => 'Unit Akademik Pascasarjana',
                     'description' => 'Kurikulum S2/S3 & Penjaminan Mutu',
                 ],
                 [
                     'role' => 'Wakil Direktur Bidang Riset',
-                    'name' => '[Nama Wakil Direktur II Placeholder]',
+                    'name' => 'Unit Riset Pascasarjana',
                     'description' => 'Penelitian, Publikasi & Kerja Sama',
                 ],
             ],

@@ -37,7 +37,7 @@
     {{-- Program Studi --}}
     <section class="relative overflow-hidden bg-surface-container-high">
         <div class="relative mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-            <x-section-heading eyebrow="Program Akademik" title="Program Studi Magister &amp; Doktor" :link-url="route('programs.index')" link-label="Lihat Semua Program" />
+            <x-section-heading eyebrow="Program Akademik" title="Program Studi Magister & Doktor" :link-url="route('programs.index')" link-label="Lihat Semua Program" />
             <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($programs as $program)
                     <x-program-card :program="$program" variant="compact" />
@@ -82,7 +82,7 @@
     <section class="mx-auto max-w-7xl px-5 pb-16 md:px-8 md:pb-20">
         <div class="grid gap-12 lg:grid-cols-5">
             <div class="lg:col-span-3">
-                <x-section-heading eyebrow="Berita &amp; Wawasan" title="Kabar Akademik Terkini" :link-url="route('news.index')" link-label="Semua Berita" />
+                <x-section-heading eyebrow="Berita & Wawasan" title="Kabar Akademik Terkini" :link-url="route('news.index')" link-label="Semua Berita" />
                 <div class="mt-8 grid gap-6 sm:grid-cols-2">
                     @foreach ($news as $item)
                         <x-news-card :news="$item" />
@@ -91,7 +91,7 @@
             </div>
 
             <div class="lg:col-span-2">
-                <x-section-heading eyebrow="Pengumuman" title="Agenda &amp; Edaran" />
+                <x-section-heading eyebrow="Pengumuman" title="Agenda & Edaran" />
                 <div class="mt-8 space-y-4">
                     @foreach ($announcements as $announcement)
                         <div class="rounded-xl border border-outline-variant bg-soft-sand p-5">

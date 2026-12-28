@@ -56,7 +56,7 @@
                         <h2 class="mt-3.5 font-display text-xl leading-snug font-bold">
                             <a href="{{ route('seminars.show', $seminar) }}" class="transition group-hover:text-terracotta">{{ $seminar->title }}</a>
                         </h2>
-                        <p class="mt-2.5 font-body text-sm text-on-surface-variant">Pembicara: {{ $seminar->speaker ?: '[Nama Pembicara Placeholder]' }}</p>
+                        <p class="mt-2.5 font-body text-sm text-on-surface-variant">Pembicara: {{ $seminar->speaker ?: 'Tim Akademik Arunika Pascasarjana' }}</p>
                         <p class="mt-1.5 font-mono text-xs text-deep-brown/70">
                             {{ $seminar->event_time ? substr($seminar->event_time, 0, 5) . ' WIB' : '' }} @if($seminar->event_time && $seminar->location) • @endif {{ $seminar->location }}
                         </p>

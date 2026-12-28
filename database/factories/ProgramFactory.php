@@ -23,7 +23,7 @@ class ProgramFactory extends Factory
             'image' => null,
             'status' => 'published',
             'duration' => '4 Semester',
-            'graduate_title' => '[Gelar Placeholder]',
+            'graduate_title' => fake()->randomElement(['Magister', 'Doktor']),
             'objectives' => ['Menguasai metodologi riset.'],
             'graduate_profiles' => [['title' => 'Peneliti & Akademisi', 'text' => 'Berperan di lembaga riset.']],
             'curriculum' => [['semester' => 'Semester 1', 'focus' => 'Landasan Teori', 'sks' => '12 SKS']],

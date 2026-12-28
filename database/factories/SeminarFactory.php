@@ -22,7 +22,7 @@ class SeminarFactory extends Factory
             'content' => fake()->paragraphs(3, true),
             'image' => null,
             'category' => 'Kolokium Riset',
-            'speaker' => '[Nama Pembicara Placeholder]',
+            'speaker' => 'Tim Akademik Arunika Pascasarjana',
             'degree_level' => fake()->randomElement(['S2', 'S3', 'S2 & S3']),
             'event_date' => now()->addDays(7)->toDateString(),
             'event_time' => '09:00:00',

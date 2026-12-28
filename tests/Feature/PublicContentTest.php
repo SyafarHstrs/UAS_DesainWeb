@@ -48,8 +48,18 @@ class PublicContentTest extends TestCase
         $this->get(route('news.index', ['q' => '%']))->assertOk()->assertDontSee('Berita Terbit Uji');
     }
 
-    public function test_contact_page_loads_with_settings_placeholders(): void
+    public function test_home_page_does_not_render_double_encoded_ampersands(): void
     {
-        $this->get(route('contact.show'))->assertOk()->assertSee('Formulir Pesan');
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('&amp;amp;');
+    }
+
+    public function test_contact_page_loads_with_default_contact_settings(): void
+    {
+        $this->get(route('contact.show'))
+            ->assertOk()
+            ->assertSee('Formulir Pesan')
+            ->assertSee('Sekretariat Akademik Arunika Pascasarjana melalui formulir kontak');
     }
 }

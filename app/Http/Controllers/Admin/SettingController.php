@@ -20,10 +20,10 @@ class SettingController extends Controller
         return view('admin.settings.edit', [
             'profile' => Setting::getGroup('profile', $defaults),
             'contact' => Setting::getGroup('contact', [
-                'address' => '[Alamat Kampus Placeholder]',
-                'email' => '[Email Resmi Placeholder]',
-                'phone' => '[Nomor Telepon Placeholder]',
-                'map_label' => '[Embed Peta Lokasi Placeholder]',
+                'address' => 'Kampus Arunika Pascasarjana — pendidikan pascasarjana jenjang Magister (S2) dan Doktor (S3)',
+                'email' => 'Sekretariat Akademik Arunika Pascasarjana melalui formulir kontak',
+                'phone' => 'Layanan informasi akademik melalui formulir kontak',
+                'map_label' => 'Peta lokasi kampus dapat dimintakan melalui sekretariat akademik Arunika Pascasarjana.',
             ]),
         ]);
     }
