@@ -12,8 +12,9 @@
         tone="deep-brown" />
 
     {{-- Pengenalan & Sejarah --}}
-    <section class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-        <div class="grid gap-6 lg:grid-cols-2">
+    <section class="relative mx-auto max-w-7xl overflow-hidden px-5 py-16 md:px-8 md:py-20">
+        <div class="doodle doodle-corner-br right-0 bottom-0 hidden h-44 w-1/2 opacity-[0.09] md:block" aria-hidden="true"></div>
+        <div class="relative grid gap-6 lg:grid-cols-2">
             <article class="rounded-xl border border-outline-variant bg-white p-7 md:p-9">
                 <p class="font-mono text-xs font-medium tracking-[0.18em] text-terracotta uppercase">Pengenalan Arunika</p>
                 <h2 class="mt-3 font-display text-2xl leading-tight font-bold md:text-3xl">{{ $profile['introduction_title'] }}</h2>
@@ -66,9 +67,10 @@
     </section>
 
     {{-- Struktur Pimpinan --}}
-    <section class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+    <section class="relative mx-auto max-w-7xl overflow-hidden px-5 py-16 md:px-8 md:py-20">
+        <div class="doodle doodle-corner-tr top-0 right-0 hidden h-48 w-1/2 opacity-[0.07] lg:block" aria-hidden="true"></div>
         <x-section-heading eyebrow="Tata Kelola" title="Struktur Pimpinan Institusi" />
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="relative mt-10 grid gap-6 md:grid-cols-3">
             @foreach ($profile['leadership'] as $leader)
                 <article class="rounded-xl border border-outline-variant bg-white p-6">
                     <p class="font-mono text-[11px] font-medium tracking-wider text-terracotta uppercase">{{ $leader['role'] }}</p>
@@ -78,8 +80,8 @@
             @endforeach
         </div>
 
-        <h2 class="mt-16 font-display text-2xl leading-tight font-bold md:text-3xl">Galeri Kegiatan Akademik</h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 class="relative mt-16 font-display text-2xl leading-tight font-bold md:text-3xl">Galeri Kegiatan Akademik</h2>
+        <div class="relative mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($profile['gallery'] as $photo)
                 <img src="{{ asset($photo['image']) }}" alt="{{ $photo['image_alt'] }}" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover shadow-sm">
             @endforeach

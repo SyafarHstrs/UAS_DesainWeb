@@ -10,9 +10,10 @@
         tone="deep-brown"
         :show-image="false" />
 
-    <section class="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-16">
+    <section class="relative mx-auto max-w-5xl overflow-hidden px-5 py-14 md:px-8 md:py-16">
+        <div class="doodle doodle-corner-br right-0 bottom-0 hidden h-56 w-2/3 opacity-[0.07] md:block" aria-hidden="true"></div>
         @if ($priorityAnnouncement)
-            <article class="rounded-xl border-2 border-tertiary-container bg-tertiary-container/60 p-7 md:p-9">
+            <article class="relative rounded-xl border-2 border-tertiary-container bg-tertiary-container/60 p-7 md:p-9">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <span class="inline-flex rounded-full bg-deep-brown px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-golden-yellow uppercase">Prioritas</span>
                     <span class="font-mono text-xs text-deep-brown/80">{{ App\Support\IndonesianDate::format($priorityAnnouncement->published_at) }}</span>
@@ -24,7 +25,7 @@
             </article>
         @endif
 
-        <form method="GET" action="{{ route('announcements.index') }}" class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <form method="GET" action="{{ route('announcements.index') }}" class="relative mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <label>
                 <span class="sr-only">Kategori</span>
                 <select name="category" class="form-input sm:w-56" onchange="this.form.submit()">
@@ -41,7 +42,7 @@
             <button type="submit" class="btn-primary">Cari</button>
         </form>
 
-        <div class="mt-8 overflow-hidden rounded-xl border border-outline-variant bg-white">
+        <div class="relative mt-8 overflow-hidden rounded-xl border border-outline-variant bg-white">
             @forelse ($announcements as $announcement)
                 <article class="border-b border-outline-variant p-6 transition last:border-b-0 hover:bg-warm-ivory/60 md:p-7">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -59,6 +60,6 @@
             @endforelse
         </div>
 
-        <div class="mt-10">{{ $announcements->links() }}</div>
+        <div class="relative mt-10">{{ $announcements->links() }}</div>
     </section>
 @endsection

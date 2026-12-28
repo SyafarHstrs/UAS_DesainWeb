@@ -10,12 +10,13 @@
         tone="terracotta"
         :show-image="false" />
 
-    <section class="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
+    <section class="relative mx-auto max-w-7xl overflow-hidden px-5 py-14 md:px-8 md:py-16">
+        <div class="doodle doodle-corner-br right-0 bottom-0 hidden h-72 w-2/3 opacity-[0.08] md:block" aria-hidden="true"></div>
         @if (session('success'))
             <div class="mb-8 rounded-lg border border-olive-green/40 bg-secondary-container/50 px-5 py-3.5 font-body text-sm text-on-secondary-container" role="status">{{ session('success') }}</div>
         @endif
 
-        <div class="grid gap-8 lg:grid-cols-5">
+        <div class="relative grid gap-8 lg:grid-cols-5">
             <div class="space-y-6 lg:col-span-2">
                 <article class="rounded-xl border border-outline-variant bg-white p-7">
                     <h2 class="font-display text-xl font-bold">Informasi Sekretariat</h2>

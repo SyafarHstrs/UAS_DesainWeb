@@ -3,7 +3,10 @@
 @section('title', 'Masuk Portal CMS — Arunika Pascasarjana')
 
 @section('content')
-<div class="grid min-h-screen lg:grid-cols-2">
+<div class="relative grid min-h-screen lg:grid-cols-2">
+    {{-- Doodle memenuhi seluruh latar cream di belakang card login (mobile/tablet: penuh; desktop: sisi cream kanan). Card login tetap solid di atasnya. --}}
+    <div class="doodle inset-0 opacity-[0.12] lg:left-1/2" aria-hidden="true"></div>
+
     <div class="relative hidden flex-col justify-between overflow-hidden bg-deep-brown p-10 text-white lg:flex xl:p-14">
         <a href="{{ route('home') }}" class="flex items-center gap-3">
             <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-terracotta font-display text-lg font-bold">A</span>
@@ -20,7 +23,7 @@
         <img src="{{ asset('images/design/campus.jpg') }}" alt="Arsitektur kampus Arunika Pascasarjana" class="aspect-[16/8] w-full rounded-xl border-2 border-burnt-orange/60 object-cover">
     </div>
 
-    <div class="flex items-center justify-center px-5 py-12 md:px-10">
+    <div class="relative flex items-center justify-center px-5 py-12 md:px-10">
         <div class="w-full max-w-md">
             <a href="{{ route('home') }}" class="mb-8 flex items-center gap-3 lg:hidden">
                 <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-terracotta font-display text-lg font-bold text-white">A</span>

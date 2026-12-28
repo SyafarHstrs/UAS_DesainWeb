@@ -39,6 +39,46 @@
 }
 
 @layer components {
+    /* Background doodle akademik — aset asli dari folder design/ (monokrom, 1024x1024).
+       Lapisan dekoratif murni: tidak mengubah layout, pointer-events none,
+       selalu dipadukan dengan mask agar tepi pola menyatu ke latar section.
+       Ukuran tile maksimum 512px pada desktop, sehingga gambar sumber 1024px
+       tidak pernah diperbesar (tepat 2x untuk layar retina) dan tetap tajam. */
+    .doodle {
+        position: absolute;
+        pointer-events: none;
+        background-image: url('../../design/arunika_academic_doodle_pattern_monochrome/screen.jpeg');
+        background-repeat: repeat;
+        background-size: 340px;
+    }
+
+    @media (min-width: 768px) {
+        .doodle {
+            background-size: 440px;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .doodle {
+            background-size: 512px;
+        }
+    }
+
+    .doodle-corner-tr {
+        -webkit-mask-image: linear-gradient(to bottom left, #000 18%, transparent 72%);
+        mask-image: linear-gradient(to bottom left, #000 18%, transparent 72%);
+    }
+
+    .doodle-corner-tl {
+        -webkit-mask-image: linear-gradient(to bottom right, #000 18%, transparent 72%);
+        mask-image: linear-gradient(to bottom right, #000 18%, transparent 72%);
+    }
+
+    .doodle-corner-br {
+        -webkit-mask-image: linear-gradient(to top left, #000 18%, transparent 72%);
+        mask-image: linear-gradient(to top left, #000 18%, transparent 72%);
+    }
+
     .form-label {
         @apply mb-2 block font-display text-sm font-semibold text-deep-brown;
     }

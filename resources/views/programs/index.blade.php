@@ -13,8 +13,9 @@
         :show-image="false" />
 
     {{-- Jenjang --}}
-    <section class="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
-        <div class="grid gap-6 md:grid-cols-2">
+    <section class="relative mx-auto max-w-7xl overflow-hidden px-5 py-14 md:px-8 md:py-16">
+        <div class="doodle doodle-corner-tr top-0 right-0 hidden h-44 w-1/2 opacity-[0.08] md:block" aria-hidden="true"></div>
+        <div class="relative grid gap-6 md:grid-cols-2">
             <article class="rounded-xl border border-outline-variant bg-white p-7 md:p-8">
                 <x-badge tone="terracotta">Jenjang S2</x-badge>
                 <h2 class="mt-4 font-display text-2xl leading-tight font-bold md:text-3xl">Program Magister (S2)</h2>

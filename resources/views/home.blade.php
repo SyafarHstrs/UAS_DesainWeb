@@ -6,8 +6,9 @@
     <x-hero-slider :slides="$slides" />
 
     {{-- Tentang Arunika --}}
-    <section class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-        <div class="grid items-center gap-10 lg:grid-cols-2">
+    <section class="relative mx-auto max-w-7xl overflow-hidden px-5 py-16 md:px-8 md:py-20">
+        <div class="doodle doodle-corner-tr top-0 right-0 hidden h-64 w-2/3 opacity-10 md:block" aria-hidden="true"></div>
+        <div class="relative grid items-center gap-10 lg:grid-cols-2">
             <img src="{{ asset('images/design/discussion.jpg') }}" alt="Mahasiswa pascasarjana Arunika berdiskusi bersama dosen di lingkungan kampus" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover shadow-md">
             <div>
                 <p class="font-mono text-xs font-medium tracking-[0.18em] text-terracotta uppercase">Tentang Arunika Pascasarjana</p>
@@ -34,8 +35,8 @@
     </section>
 
     {{-- Program Studi --}}
-    <section class="bg-surface-container-high">
-        <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+    <section class="relative overflow-hidden bg-surface-container-high">
+        <div class="relative mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
             <x-section-heading eyebrow="Program Akademik" title="Program Studi Magister &amp; Doktor" :link-url="route('programs.index')" link-label="Lihat Semua Program" />
             <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($programs as $program)
