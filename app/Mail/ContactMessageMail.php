@@ -15,14 +15,14 @@ class ContactMessageMail extends Mailable
     public function __construct(
         public string $senderName,
         public string $senderEmail,
-        public string $subject,
+        public string $messageSubject,
         public string $messageBody,
     ) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '[Website Arunika] '.$this->subject,
+            subject: '[Website Arunika] '.$this->messageSubject,
         );
     }
 
