@@ -22,18 +22,21 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
-Route::get('/profil', ProfileController::class)->name('profile');
-Route::get('/program-studi', [ProgramController::class, 'index'])->name('programs.index');
-Route::get('/program-studi/{slug}', [ProgramController::class, 'show'])->name('programs.show');
-Route::get('/fasilitas', FacilityController::class)->name('facilities.index');
-Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
-Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
-Route::get('/seminar', [SeminarController::class, 'index'])->name('seminars.index');
-Route::get('/seminar/{slug}', [SeminarController::class, 'show'])->name('seminars.show');
-Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
-Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
-Route::get('/kontak', [ContactController::class, 'show'])->name('contact.show');
+// Halaman publik tamu: cache 60 dtk (file store) — lihat CachePublicPage.
+Route::middleware('cache.public')->group(function () {
+    Route::get('/', HomeController::class)->name('home');
+    Route::get('/profil', ProfileController::class)->name('profile');
+    Route::get('/program-studi', [ProgramController::class, 'index'])->name('programs.index');
+    Route::get('/program-studi/{slug}', [ProgramController::class, 'show'])->name('programs.show');
+    Route::get('/fasilitas', FacilityController::class)->name('facilities.index');
+    Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
+    Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
+    Route::get('/seminar', [SeminarController::class, 'index'])->name('seminars.index');
+    Route::get('/seminar/{slug}', [SeminarController::class, 'show'])->name('seminars.show');
+    Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
+    Route::get('/kontak', [ContactController::class, 'show'])->name('contact.show');
+});
 Route::post('/kontak', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 
 // Autentikasi CMS (tanpa registrasi publik)
