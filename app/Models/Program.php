@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Program extends Model
 {
-    use HasFactory, HasMediaImage;
+    use HasFactory, HasMediaImage, \App\Models\Concerns\InvalidatesDashboardCounts;
 
     public const STATUS_DRAFT = 'draft';
 

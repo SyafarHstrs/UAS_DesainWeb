@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class News extends Model
 {
-    use HasFactory, HasMediaImage;
+    use HasFactory, HasMediaImage, \App\Models\Concerns\InvalidatesDashboardCounts;
 
     public const STATUS_DRAFT = 'draft';
 

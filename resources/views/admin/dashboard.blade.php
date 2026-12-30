@@ -50,10 +50,10 @@
             @forelse ($upcomingSeminars as $seminar)
                 <div class="flex items-center justify-between gap-4 border-b border-outline-variant py-4 last:border-b-0">
                     <div class="min-w-0">
-                        <h3 class="font-display text-base font-bold break-words">{{ $seminar->title }}</h3>
-                        <p class="mt-1 font-mono text-xs text-deep-brown/70">{{ App\Support\IndonesianDate::format($seminar->event_date) }} <span class="mx-1">•</span> {{ $seminar->location }}</p>
+                        <h3 class="font-display text-base font-bold break-words">{{ $seminar['title'] }}</h3>
+                        <p class="mt-1 font-mono text-xs text-deep-brown/70">{{ App\Support\IndonesianDate::format($seminar['event_date']) }} <span class="mx-1">•</span> {{ $seminar['location'] }}</p>
                     </div>
-                    <x-status-badge :status="$seminar->status === 'published' ? 'published' : ($seminar->status === 'archived' ? 'archived' : 'draft')" />
+                    <x-status-badge :status="$seminar['status'] === 'published' ? 'published' : ($seminar['status'] === 'archived' ? 'archived' : 'draft')" />
                 </div>
             @empty
                 <p class="py-6 font-body text-sm text-on-surface-variant">Belum ada seminar mendatang.</p>

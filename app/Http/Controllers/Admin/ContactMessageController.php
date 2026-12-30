@@ -34,6 +34,8 @@ class ContactMessageController extends Controller
                 ->orWhereLike('subject', $pattern));
         }
 
+        $messages = $query->paginate(10)->withQueryString();
+
         $selected = null;
         if ($id = $request->query('message')) {
             $selected = ContactMessage::query()->find($id);
@@ -41,15 +43,21 @@ class ContactMessageController extends Controller
                 $this->authorize('view', $selected);
             }
         }
+        // Default detail = item pertama halaman ini (tanpa query duplikat).
+        $selected ??= $messages->items()[0] ?? null;
+
+        // Belum dibaca memakai cache badge yang sama; total = belum + sudah (tanpa query count ketiga).
+        $countUnread = ContactMessage::unreadCountCached();
+        $countRead = ContactMessage::query()->read()->count();
 
         return view('admin.contact-messages.index', [
-            'messages' => $query->paginate(10)->withQueryString(),
-            'selected' => $selected ?? $query->clone()->first(),
+            'messages' => $messages,
+            'selected' => $selected,
             'status' => $status,
             'filters' => $request->only(['q', 'status']),
-            'countAll' => ContactMessage::query()->count(),
-            'countUnread' => ContactMessage::query()->unread()->count(),
-            'countRead' => ContactMessage::query()->read()->count(),
+            'countAll' => $countUnread + $countRead,
+            'countUnread' => $countUnread,
+            'countRead' => $countRead,
         ]);
     }
 

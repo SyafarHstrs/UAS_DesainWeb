@@ -24,7 +24,7 @@
             ['label' => 'Pengumuman', 'route' => 'cms.announcements.index', 'active' => request()->routeIs('cms.announcements.*'), 'adminOnly' => false,
              'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="m3 11 18-6-4 14-5-4-4 5-1.5-6L3 11Z"/>'],
             ['label' => 'Pesan Kontak', 'route' => 'cms.contact-messages.index', 'active' => request()->routeIs('cms.contact-messages.*'), 'adminOnly' => true,
-             'badge' => $user?->isAdmin() ? (function () { try { return \App\Models\ContactMessage::query()->unread()->count(); } catch (\Throwable) { return 0; } })() : 0,
+             'badge' => $user?->isAdmin() ? (function () { try { return \App\Models\ContactMessage::unreadCountCached(); } catch (\Throwable) { return 0; } })() : 0,
              'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/>'],
             ['label' => 'Pengguna', 'route' => 'cms.users.index', 'active' => request()->routeIs('cms.users.*'), 'adminOnly' => true,
              'icon' => '<circle cx="9" cy="8" r="3.5"/><path stroke-linecap="round" d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.5 15.3c2 .6 3.4 2.2 4 4.7"/>'],

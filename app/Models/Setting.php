@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Throwable;
 
 class Setting extends Model
@@ -50,7 +51,16 @@ class Setting extends Model
         }
 
         try {
-            $rows = static::query()->where('setting_group', $group)->pluck('value', 'setting_key');
+            // Cache file per grup (1 jam, di-invalidasi setValue): halaman Pengaturan
+            // memuat 2 grup dan footer memuat 1 grup pada setiap request.
+            $rows = app()->environment('testing')
+                ? static::query()->where('setting_group', $group)->pluck('value', 'setting_key')
+                : Cache::store('file')->remember(
+                    "settings-group-{$group}",
+                    3600,
+                    fn () => static::query()->where('setting_group', $group)->pluck('value', 'setting_key')->all()
+                );
+            $rows = collect($rows);
         } catch (Throwable) {
             return $defaults;
         }
@@ -73,6 +83,9 @@ class Setting extends Model
     public static function setValue(string $group, string $key, mixed $value): void
     {
         unset(static::$memo['group.'.$group], static::$memo[$group.'.'.$key]);
+        if (! app()->environment('testing')) {
+            Cache::store('file')->forget("settings-group-{$group}");
+        }
         static::query()->updateOrCreate(
             ['setting_group' => $group, 'setting_key' => $key],
             ['value' => is_array($value) ? json_encode($value) : $value]
