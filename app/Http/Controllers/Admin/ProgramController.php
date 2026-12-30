@@ -65,8 +65,8 @@ class ProgramController extends Controller
         $data = $this->prepareData($request->validated());
 
         if ($request->hasFile('image')) {
-            $this->deleteMediaPath($program->image);
             $data['image'] = $this->storeMedia($request->file('image'), 'programs');
+            $this->deleteMediaPath($program->image);
         } else {
             unset($data['image']);
         }

@@ -74,8 +74,8 @@ class SeminarController extends Controller
         $this->prepareData($data, $request);
 
         if ($request->hasFile('image')) {
-            $this->deleteMediaPath($seminar->image);
             $data['image'] = $this->storeMedia($request->file('image'), 'seminars');
+            $this->deleteMediaPath($seminar->image);
         } else {
             unset($data['image']);
         }

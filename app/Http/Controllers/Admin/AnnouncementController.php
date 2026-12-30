@@ -66,8 +66,8 @@ class AnnouncementController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('attachment')) {
-            $this->deleteMediaPath($announcement->attachment);
             $data['attachment'] = $this->storeMedia($request->file('attachment'), 'announcements');
+            $this->deleteMediaPath($announcement->attachment);
         } else {
             unset($data['attachment']);
         }

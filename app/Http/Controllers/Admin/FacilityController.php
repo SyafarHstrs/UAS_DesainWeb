@@ -61,8 +61,8 @@ class FacilityController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $this->deleteMediaPath($facility->image);
             $data['image'] = $this->storeMedia($request->file('image'), 'facilities');
+            $this->deleteMediaPath($facility->image);
         } else {
             unset($data['image']);
         }

@@ -74,8 +74,8 @@ class NewsController extends Controller
         $this->prepareData($data);
 
         if ($request->hasFile('featured_image')) {
-            $this->deleteMediaPath($news->featured_image);
             $data['featured_image'] = $this->storeMedia($request->file('featured_image'), 'news');
+            $this->deleteMediaPath($news->featured_image);
         } else {
             unset($data['featured_image']);
         }

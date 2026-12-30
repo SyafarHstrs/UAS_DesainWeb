@@ -26,7 +26,9 @@ return [
     |
     */
 
-    'media_disk' => env('MEDIA_DISK', env('FILESYSTEM_DISK', 'local')),
+    // Default SELALU supabase agar lokal & Vercel berbagi penyimpanan yang sama;
+    // jatuh ke disk lokal membuat file hilang di container Vercel & URL rusak.
+    'media_disk' => env('MEDIA_DISK', 'supabase'),
 
     /*
     |--------------------------------------------------------------------------
@@ -79,11 +81,16 @@ return [
             'secret' => env('SUPABASE_STORAGE_SECRET_KEY', env('AWS_SECRET_ACCESS_KEY')),
             'region' => env('SUPABASE_STORAGE_REGION', env('AWS_DEFAULT_REGION', 'us-east-1')),
             'bucket' => env('SUPABASE_STORAGE_BUCKET', env('AWS_BUCKET')),
-            'url' => env('SUPABASE_STORAGE_URL', env('AWS_URL')),
+            // URL publik diturunkan dari endpoint bila SUPABASE_STORAGE_URL kosong (mis. di Vercel),
+            // agar url() tidak membentuk URL endpoint S3 mentah yang tidak dapat diakses browser.
+            'url' => env('SUPABASE_STORAGE_URL', env('AWS_URL')) ?: (fn () => ($e = env('SUPABASE_STORAGE_ENDPOINT', env('AWS_ENDPOINT'))) && ($b = env('SUPABASE_STORAGE_BUCKET', env('AWS_BUCKET')))
+                ? rtrim(preg_replace('#/s3$#', '', rtrim($e, '/')), '/').'/object/public/'.$b
+                : null)(),
             'endpoint' => env('SUPABASE_STORAGE_ENDPOINT', env('AWS_ENDPOINT')),
             'use_path_style_endpoint' => env('SUPABASE_STORAGE_USE_PATH_STYLE_ENDPOINT', env('AWS_USE_PATH_STYLE_ENDPOINT', false)),
-            'throw' => false,
-            'report' => false,
+            // throw=true: kegagalan storage harus meledak menjadi error yang jelas, bukan diam-diam tidak tersimpan.
+            'throw' => true,
+            'report' => true,
         ],
 
     ],
