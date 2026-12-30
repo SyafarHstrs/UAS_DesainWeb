@@ -49,7 +49,7 @@
         </div>
 
         <div class="mt-8">
-            <button type="submit" class="btn-primary">Simpan Perubahan</button>
+            <button type="submit" class="btn-primary w-full sm:w-auto">Simpan Perubahan</button>
         </div>
     </form>
 @endsection

@@ -84,7 +84,7 @@
     }
 
     .form-input {
-        @apply w-full rounded-lg border border-outline bg-warm-ivory px-4 py-2.5 font-body text-base text-deep-brown placeholder:text-warm-gray focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 focus:outline-none;
+        @apply min-h-11 w-full rounded-lg border border-outline bg-warm-ivory px-4 py-2.5 font-body text-base text-deep-brown placeholder:text-warm-gray focus:border-terracotta focus:ring-2 focus:ring-terracotta/30 focus:outline-none;
     }
 
     .form-error {
@@ -92,11 +92,11 @@
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-terracotta px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-primary;
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-terracotta px-5 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-primary;
     }
 
     .btn-outline {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-outline bg-white px-5 py-2.5 font-display text-sm font-semibold text-deep-brown transition hover:border-terracotta hover:text-terracotta;
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-outline bg-white px-5 py-2.5 font-display text-sm font-semibold text-deep-brown transition hover:border-terracotta hover:text-terracotta;
     }
 
     .admin-th {
@@ -105,6 +105,12 @@
 
     .admin-td {
         @apply px-4 py-3.5 align-middle font-body text-sm text-deep-brown;
+    }
+
+    /* Target sentuh minimum 44px untuk aksi tabel (Edit/Hapus) di layar kecil */
+    .admin-td a,
+    .admin-td button {
+        @apply inline-flex min-h-11 items-center;
     }
 }
 

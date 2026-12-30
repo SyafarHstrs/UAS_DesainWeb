@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactRequest;
 use App\Mail\ContactMessageMail;
+use App\Models\ContactMessage;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
@@ -26,6 +27,9 @@ class ContactController extends Controller
     public function store(ContactRequest $request): RedirectResponse
     {
         $data = $request->validated();
+
+        // Simpan ke kotak masuk CMS (Pesanan Kontak, khusus Admin) — mail tetap dikirim di bawah.
+        ContactMessage::query()->create($data);
 
         $contact = Setting::getGroup('contact');
         $recipient = filter_var($contact['email'] ?? '', FILTER_VALIDATE_EMAIL)

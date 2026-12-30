@@ -102,6 +102,6 @@
 </div>
 
 <div class="mt-8 flex flex-wrap gap-3">
-    <button type="submit" class="btn-primary">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Seminar' }}</button>
-    <a href="{{ route('cms.seminars.index') }}" class="btn-outline">Batal</a>
+    <button type="submit" class="btn-primary flex-1 sm:flex-none">{{ $isEdit ? 'Simpan Perubahan' : 'Simpan Seminar' }}</button>
+    <a href="{{ route('cms.seminars.index') }}" class="btn-outline flex-1 sm:flex-none">Batal</a>
 </div>

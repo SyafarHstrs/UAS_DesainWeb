@@ -83,7 +83,7 @@
         </section>
 
         <div>
-            <button type="submit" class="btn-primary">Simpan Pengaturan</button>
+            <button type="submit" class="btn-primary w-full sm:w-auto">Simpan Pengaturan</button>
         </div>
     </form>
 @endsection

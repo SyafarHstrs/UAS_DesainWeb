@@ -23,6 +23,9 @@
              'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4 3 9l9 5 9-5-9-5Zm-6 7.5V16c0 1.5 12 1.5 12 0v-4.5M3 9v5m18-5v5"/>'],
             ['label' => 'Pengumuman', 'route' => 'cms.announcements.index', 'active' => request()->routeIs('cms.announcements.*'), 'adminOnly' => false,
              'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="m3 11 18-6-4 14-5-4-4 5-1.5-6L3 11Z"/>'],
+            ['label' => 'Pesan Kontak', 'route' => 'cms.contact-messages.index', 'active' => request()->routeIs('cms.contact-messages.*'), 'adminOnly' => true,
+             'badge' => $user?->isAdmin() ? (function () { try { return \App\Models\ContactMessage::query()->unread()->count(); } catch (\Throwable) { return 0; } })() : 0,
+             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/>'],
             ['label' => 'Pengguna', 'route' => 'cms.users.index', 'active' => request()->routeIs('cms.users.*'), 'adminOnly' => true,
              'icon' => '<circle cx="9" cy="8" r="3.5"/><path stroke-linecap="round" d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.5 15.3c2 .6 3.4 2.2 4 4.7"/>'],
             ['label' => 'Fasilitas', 'route' => 'cms.facilities.index', 'active' => request()->routeIs('cms.facilities.*'), 'adminOnly' => true,
@@ -51,6 +54,9 @@
                    @if ($item['active']) aria-current="page" @endif>
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">{!! $item['icon'] !!}</svg>
                     {{ $item['label'] }}
+                    @if (! empty($item['badge']))
+                        <span class="ml-auto rounded-full bg-golden-yellow px-2 py-0.5 font-mono text-[11px] font-medium text-deep-brown tabular-nums" aria-label="{{ $item['badge'] }} belum dibaca">{{ $item['badge'] }}</span>
+                    @endif
                 </a>
             @endforeach
         </nav>
@@ -66,9 +72,9 @@
     </aside>
 
     {{-- Drawer mobile --}}
-    <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-50 lg:hidden">
+    <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-50 lg:hidden" @keydown.escape.window="sidebarOpen = false">
         <div class="absolute inset-0 bg-dark-charcoal/60" @click="sidebarOpen = false"></div>
-        <aside class="absolute inset-y-0 left-0 flex w-72 flex-col bg-deep-brown text-white" x-transition>
+        <aside class="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-deep-brown text-white" x-transition>
             <div class="flex items-center justify-between px-6 py-6">
                 <span class="flex items-center gap-3">
                     <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-terracotta font-display text-lg font-bold">A</span>
@@ -77,30 +83,43 @@
                         <span class="block font-mono text-[10px] tracking-[0.18em] text-golden-yellow uppercase">Portal CMS</span>
                     </span>
                 </span>
-                <button type="button" @click="sidebarOpen = false" aria-label="Tutup menu" class="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-white/10">
+                <button type="button" @click="sidebarOpen = false" aria-label="Tutup menu" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/10">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                 </button>
             </div>
-            <nav class="flex-1 space-y-1 px-4 pb-6" aria-label="Navigasi CMS mobile">
+            <nav class="min-h-0 flex-1 space-y-1 overflow-y-auto px-4 pb-4" aria-label="Navigasi CMS mobile">
                 @foreach ($menuItems as $item)
                     @continue($item['adminOnly'] && ! $user?->isAdmin())
-                    <a href="{{ route($item['route']) }}" class="flex items-center gap-3 rounded-lg px-3.5 py-3 text-sm font-semibold transition {{ $item['active'] ? 'bg-terracotta text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <a href="{{ route($item['route']) }}" class="flex min-h-11 items-center gap-3 rounded-lg px-3.5 py-3 text-sm font-semibold transition {{ $item['active'] ? 'bg-terracotta text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                         <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">{!! $item['icon'] !!}</svg>
                         {{ $item['label'] }}
+                        @if (! empty($item['badge']))
+                            <span class="ml-auto rounded-full bg-golden-yellow px-2 py-0.5 font-mono text-[11px] font-medium text-deep-brown tabular-nums" aria-label="{{ $item['badge'] }} belum dibaca">{{ $item['badge'] }}</span>
+                        @endif
                     </a>
                 @endforeach
             </nav>
+            {{-- Keluar selalu terlihat di drawer mobile (tidak ikut ter-scroll) --}}
+            <div class="shrink-0 border-t border-white/15 px-4 py-4">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="flex min-h-11 w-full items-center gap-3 rounded-lg px-3.5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M4 12h11m0 0-4-4m4 4-4 4"/></svg>
+                        Keluar
+                    </button>
+                </form>
+            </div>
         </aside>
     </div>
 
     <div class="lg:pl-64">
         <header class="sticky top-0 z-30 border-b border-outline-variant bg-white">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
-                <div class="flex items-center gap-3">
-                    <button type="button" @click="sidebarOpen = true" aria-label="Buka menu" class="flex h-10 w-10 items-center justify-center rounded-lg border border-outline-variant lg:hidden">
+                <div class="flex min-w-0 items-center gap-3">
+                    <button type="button" @click="sidebarOpen = true" aria-label="Buka menu" aria-controls="sidebarOpen" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-outline-variant lg:hidden">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
                     </button>
-                    <p class="font-mono text-xs tracking-wider text-deep-brown/70 uppercase">@yield('breadcrumb', 'CMS')</p>
+                    <p class="truncate font-mono text-xs tracking-wider text-deep-brown/70 uppercase">@yield('breadcrumb', 'CMS')</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="rounded-full px-3 py-1 font-mono text-[11px] font-medium tracking-wider uppercase {{ $user?->isAdmin() ? 'bg-secondary-container text-on-secondary-container' : 'bg-tertiary-container text-on-tertiary-container' }}">
@@ -111,7 +130,7 @@
             </div>
         </header>
 
-        <main class="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+        <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-5 md:px-8 md:py-10">
             @if (session('success'))
                 <div class="mb-6 rounded-lg border border-olive-green/40 bg-secondary-container/50 px-5 py-3.5 font-body text-sm text-on-secondary-container" role="status">{{ session('success') }}</div>
             @endif

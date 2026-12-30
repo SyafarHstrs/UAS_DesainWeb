@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
@@ -63,6 +64,9 @@ Route::middleware('auth')->prefix('cms')->name('cms.')->group(function () {
     Route::middleware('role:admin')->group(function () {
         Route::resource('facilities', AdminFacilityController::class)->except(['show']);
         Route::resource('users', AdminUserController::class)->except(['show']);
+        Route::get('/pesan-kontak', [AdminContactMessageController::class, 'index'])->name('contact-messages.index');
+        Route::patch('/pesan-kontak/{contactMessage}/toggle-read', [AdminContactMessageController::class, 'toggleRead'])->name('contact-messages.toggle-read');
+        Route::delete('/pesan-kontak/{contactMessage}', [AdminContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
         Route::get('/pengaturan', [AdminSettingController::class, 'edit'])->name('settings.edit');
         Route::put('/pengaturan', [AdminSettingController::class, 'update'])->name('settings.update');
     });

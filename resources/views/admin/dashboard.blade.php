@@ -49,8 +49,8 @@
             </div>
             @forelse ($upcomingSeminars as $seminar)
                 <div class="flex items-center justify-between gap-4 border-b border-outline-variant py-4 last:border-b-0">
-                    <div>
-                        <h3 class="font-display text-base font-bold">{{ $seminar->title }}</h3>
+                    <div class="min-w-0">
+                        <h3 class="font-display text-base font-bold break-words">{{ $seminar->title }}</h3>
                         <p class="mt-1 font-mono text-xs text-deep-brown/70">{{ App\Support\IndonesianDate::format($seminar->event_date) }} <span class="mx-1">•</span> {{ $seminar->location }}</p>
                     </div>
                     <x-status-badge :status="$seminar->status === 'published' ? 'published' : ($seminar->status === 'archived' ? 'archived' : 'draft')" />
@@ -83,8 +83,8 @@
         <h2 class="font-display text-xl font-bold">Aktivitas Terbaru</h2>
         @forelse ($recentActivity as $activity)
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant py-3.5 last:border-b-0">
-                <div>
-                    <p class="font-display text-sm font-bold">{{ $activity['title'] }}</p>
+                <div class="min-w-0">
+                    <p class="font-display text-sm font-bold break-words">{{ $activity['title'] }}</p>
                     <p class="mt-0.5 font-mono text-xs text-deep-brown/60">{{ $activity['type'] }} • {{ App\Support\IndonesianDate::format($activity['date']) }}</p>
                 </div>
                 <x-status-badge :status="$activity['status']" />

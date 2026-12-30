@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Kontak — CMS Arunika Pascasarjana</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F0E5',
+        'terracotta': '#C65D3A',
+        'burnt-orange': '#E4773F',
+        'deep-brown': '#392820',
+        'golden-yellow': '#E9B949',
+        'olive-green': '#727B4B',
+        'white': '#FFFFFF',
+        'soft-sand': '#E8DCCB',
+        'warm-gray': '#8B8178',
+        'dark-charcoal': '#292522',
+        'primary': '#9F4120',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBD0',
+        'on-primary-container': '#3A0B00',
+        'secondary': '#5A6235',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DEE8AF',
+        'on-secondary-container': '#181E00',
+        'tertiary': '#795900',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDF9E',
+        'on-tertiary-container': '#261A00',
+        'surface': '#F7F0E5',
+        'on-surface': '#392820',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#E8DCCB',
+        'surface-container-high': '#EFE5D6',
+        'on-surface-variant': '#56433A',
+        'outline': '#8B8178',
+        'outline-variant': '#D6C7B6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#424A20',
+        'on-success': '#FFFFFF',
+        'warning': '#795900',
+        'on-warning': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-[1024px] bg-deep-brown text-warm-ivory flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-3 px-2 py-2 border-b border-dark-charcoal">
+          <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-white font-headline text-title-md">A</div>
+          <div>
+            <span class="font-headline text-title-md text-white block leading-none" data-design-text-token="title-md">ARUNIKA</span>
+            <span class="font-label text-label-sm text-golden-yellow uppercase" data-design-text-token="label-sm">Portal CMS</span>
+          </div>
+        </div>
+        <nav aria-label="Menu Admin" class="flex flex-col gap-1">
+          <a href="../15-admin-dashboard/DashboardOverview.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span>Dashboard</span>
+          </a>
+          <a href="../16-admin-seminar/ManajemenSeminar.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span><span>Seminar</span>
+          </a>
+          <a href="../18-admin-berita/ManajemenBerita.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span><span>Berita</span>
+          </a>
+          <a href="../21-admin-program-studi/ManajemenProgramStudi.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span><span>Program Studi</span>
+          </a>
+          <a href="../22-admin-pengumuman/ManajemenPengumuman.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span><span>Pengumuman</span>
+          </a>
+          <a href="PesanKontak.html" data-admin-only="true" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded bg-primary text-white font-headline text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span><span>Pesan Kontak</span>
+            </span>
+            <span id="sidebar-unread-badge" class="px-2 py-0.5 rounded-full bg-golden-yellow text-deep-brown font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../20-admin-pengguna/ManajemenPengguna.html" data-admin-only="true" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span><span>Pengguna</span>
+          </a>
+          <a href="../23-admin-profil/ProfilPengguna.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:bg-dark-charcoal hover:text-white font-headline text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span><span>Profil Saya</span>
+          </a>
+        </nav>
+      </div>
+      <div class="pt-gutter-md border-t border-dark-charcoal">
+        <a href="../13-login/Login.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-soft-sand hover:text-white font-headline text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span><span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-container border-b border-outline-variant px-gutter-md lg:px-gutter-xl h-16 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;admin-sidebar&#39;).classList.toggle(&#39;hidden&#39;); document.getElementById(&#39;admin-sidebar&#39;).classList.toggle(&#39;flex&#39;);" aria-label="Toggle Menu Admin" class="lg:hidden p-2 rounded border border-outline-variant">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CMS / Pesan Kontak (Khusus Admin)</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase" data-design-text-token="label-sm">Admin</span>
+          <a href="../23-admin-profil/ProfilPengguna.html" class="hidden sm:inline font-headline text-label-lg text-on-surface hover:text-primary" data-design-text-token="label-lg">Admin Akademik</a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Page Title & Unread Summary -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-md text-on-surface" data-design-text-token="headline-md">Pesan Kontak</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Kelola pesan masuk dari formulir Kontak website publik Arunika Pascasarjana.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm self-start sm:self-auto">
+            <span id="header-unread-pill" class="px-3 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">3 Belum Dibaca</span>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Cari pengirim, email, atau subjek pesan..." class="w-full rounded-sm border border-outline bg-surface pl-10 pr-4 py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Status Pesan">
+            <button type="button" data-filter="all" class="filter-tab px-3.5 py-2 rounded-sm bg-deep-brown text-warm-ivory font-headline text-label-lg">Semua (<span id="count-all" class="tabular-nums">5</span>)</button>
+            <button type="button" data-filter="unread" class="filter-tab px-3.5 py-2 rounded-sm bg-surface border border-outline-variant text-on-surface font-headline text-label-lg hover:border-primary">Belum Dibaca (<span id="count-unread" class="tabular-nums">3</span>)</button>
+            <button type="button" data-filter="read" class="filter-tab px-3.5 py-2 rounded-sm bg-surface border border-outline-variant text-on-surface font-headline text-label-lg hover:border-primary">Sudah Dibaca (<span id="count-read" class="tabular-nums">2</span>)</button>
+          </div>
+        </div>
+
+        <!-- Master-Detail Inbox Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Daftar Pesan (Left Column on Desktop, Full on Mobile List View) -->
+          <section id="message-list-pane" aria-label="Daftar Pesan Masuk" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-md py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Kotak Masuk</span>
+              <span id="list-showing-label" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5 pesan</span>
+            </div>
+            <div id="message-list" class="divide-y divide-outline-variant">
+              <!-- Populated by script -->
+            </div>
+          </section>
+
+          <!-- Detail Pesan (Right Column on Desktop, Full on Mobile Detail View) -->
+          <section id="message-detail-pane" aria-label="Detail Pesan" class="hidden lg:flex lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex-col gap-gutter-lg">
+            <!-- Populated by script -->
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      {
+        id: 1,
+        sender: "Raka Pratama",
+        email: "raka.pratama@gmail.com",
+        subject: "Informasi Persyaratan Pendaftaran Magister (S2) Studi Kebijakan",
+        date: "29 Des 2026 • 14:20 WIB",
+        shortDate: "29 Des 2026",
+        unread: true,
+        body: "Yth. Sekretariat Arunika Pascasarjana,\n\nSaya lulusan Sarjana Ilmu Politik tahun 2023 dan berencana mendaftar pada Program Magister (S2) Studi Kebijakan untuk gelombang akademik mendatang. Mohon informasi mengenai ketentuan dokumen proposal riset awal, batas nilai TOEFL/kemampuan bahasa Inggris, serta jadwal wawancara seleksi.\n\nAtas perhatian dan bantuannya, saya ucapkan terima kasih."
+      },
+      {
+        id: 2,
+        sender: "Dr. Sinta Maharani",
+        email: "sinta.maharani@univ-mitra.ac.id",
+        subject: "Usulan Kolaborasi Pembicara Kolokium Riset Doktoral",
+        date: "28 Des 2026 • 10:05 WIB",
+        shortDate: "28 Des 2026",
+        unread: true,
+        body: "Selamat pagi Tim Akademik Arunika Pascasarjana,\n\nKami dari Pusat Studi Pembangunan Berkelanjutan bermaksud mengajukan kerja sama pengisian sesi kolokium riset bagi mahasiswa Program Doktor (S3) pada semester genap mendatang. Apabila memungkinkan, kami ingin menjadwalkan pertemuan singkat bersama tim program studi terkait.\n\nSalam hangat,\nDr. Sinta Maharani"
+      },
+      {
+        id: 3,
+        sender: "Nadia Kusuma",
+        email: "nadia.kusuma@outlook.com",
+        subject: "Pertanyaan Jadwal Seleksi Beasiswa & Bantuan Riset S2",
+        date: "27 Des 2026 • 16:45 WIB",
+        shortDate: "27 Des 2026",
+        unread: true,
+        body: "Halo Admin Arunika,\n\nSaya ingin menanyakan apakah pendaftaran jalur beasiswa riset untuk program Magister Rekayasa Sistem dibuka bersamaan dengan pendaftaran reguler, atau memiliki jadwal seleksi terpisah? Mohon arahannya untuk melengkapi berkas rekomendasi dosen.\n\nTerima kasih."
+      },
+      {
+        id: 4,
+        sender: "Hendra Wijaya",
+        email: "hendra.wijaya@mail.id",
+        subject: "Jam Operasional Perpustakaan Pascasarjana untuk Peneliti Tamu",
+        date: "24 Des 2026 • 09:30 WIB",
+        shortDate: "24 Des 2026",
+        unread: false,
+        body: "Yth. Pengelola Layanan Kampus Arunika,\n\nApakah peneliti eksternal diperkenankan mengakses koleksi referensi cetak di Perpustakaan Pascasarjana Arunika pada hari Sabtu? Jika ya, dokumen surat pengantar apa yang perlu dibawa saat registrasi di meja layanan?\n\nTerima kasih banyak."
+      },
+      {
+        id: 5,
+        sender: "Dewi Anggraini",
+        email: "dewi.anggraini@gmail.com",
+        subject: "Konsultasi Kurikulum Program Doktor (S3) By Research",
+        date: "21 Des 2026 • 11:15 WIB",
+        shortDate: "21 Des 2026",
+        unread: false,
+        body: "Selamat siang Sekretariat Arunika Pascasarjana,\n\nSaya sedang mempertimbangkan jalur Doktor (S3) Ilmu Sosial & Humaniora berbasis riset. Apakah calon mahasiswa dapat berkonsultasi terlebih dahulu mengenai kesesuaian topik disertasi dengan calon promotor sebelum mengajukan pendaftaran resmi?\n\nHormat saya,\nDewi Anggraini"
+      }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let selectedId = 1;
+    let mobileShowingDetail = false;
+    let confirmDeleteId = null;
+
+    function getFilteredMessages() {
+      return messages.filter((m) => {
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "unread" && m.unread) ||
+          (activeFilter === "read" && !m.unread);
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          m.sender.toLowerCase().includes(q) ||
+          m.email.toLowerCase().includes(q) ||
+          m.subject.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function updateCounters() {
+      const unreadCount = messages.filter((m) => m.unread).length;
+      const readCount = messages.length - unreadCount;
+      document.getElementById("sidebar-unread-badge").textContent = unreadCount;
+      document.getElementById("sidebar-unread-badge").hidden = unreadCount === 0;
+      document.getElementById("header-unread-pill").textContent = unreadCount + " Belum Dibaca";
+      document.getElementById("count-all").textContent = messages.length;
+      document.getElementById("count-unread").textContent = unreadCount;
+      document.getElementById("count-read").textContent = readCount;
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("message-list");
+      const filtered = getFilteredMessages();
+      document.getElementById("list-showing-label").textContent = filtered.length + " pesan";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="p-gutter-xl text-center flex flex-col items-center gap-2">' +
+          '<span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">inbox</span>' +
+          '<p class="font-headline text-title-md text-on-surface">Tidak ada pesan ditemukan</p>' +
+          '<p class="font-body text-body-sm text-on-surface-variant">Coba ubah filter status atau kata kunci pencarian.</p>' +
+          "</div>";
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((m) => {
+          const isSelected = m.id === selectedId;
+          const rowBg = isSelected
+            ? "bg-surface-container-high border-l-4 border-primary"
+            : "bg-surface-container hover:bg-surface-container-low";
+          const statusBadge = m.unread
+            ? '<span class="px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm uppercase shrink-0">Belum Dibaca</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm uppercase shrink-0">Sudah Dibaca</span>';
+          return (
+            '<button type="button" data-msg-id="' +
+            m.id +
+            '" class="w-full text-left p-gutter-md flex flex-col gap-1.5 transition-colors ' +
+            rowBg +
+            '">' +
+            '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-headline text-title-md text-on-surface">' +
+            m.sender +
+            "</span>" +
+            statusBadge +
+            "</div>" +
+            '<p class="font-body text-body-sm text-on-surface-variant break-all">' +
+            m.email +
+            "</p>" +
+            '<p class="font-headline text-body-md text-on-surface">' +
+            m.subject +
+            "</p>" +
+            '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">' +
+            m.shortDate +
+            "</span>" +
+            "</button>"
+          );
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-msg-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedId = Number(btn.getAttribute("data-msg-id"));
+          confirmDeleteId = null;
+          mobileShowingDetail = true;
+          syncResponsivePanes();
+          renderList();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const detailEl = document.getElementById("message-detail-pane");
+      const msg = messages.find((m) => m.id === selectedId);
+
+      if (!msg) {
+        detailEl.innerHTML =
+          '<div class="py-12 text-center flex flex-col items-center gap-2">' +
+          '<span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">mark_email_read</span>' +
+          '<p class="font-headline text-title-lg text-on-surface">Pilih pesan untuk membaca isi lengkap</p>' +
+          '<p class="font-body text-body-md text-on-surface-variant">Klik salah satu pesan pada daftar di sebelah kiri.</p>' +
+          "</div>";
+        return;
+      }
+
+      const statusBadge = msg.unread
+        ? '<span class="px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm uppercase">Belum Dibaca</span>'
+        : '<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase">Sudah Dibaca</span>';
+
+      const toggleLabel = msg.unread ? "Tandai Sudah Dibaca" : "Tandai Belum Dibaca";
+      const toggleIcon = msg.unread ? "mark_email_read" : "mark_email_unread";
+
+      const deleteBlock =
+        confirmDeleteId === msg.id
+          ? '<div class="flex flex-wrap items-center gap-2 bg-error-container text-on-error-container px-3 py-2 rounded-sm">' +
+            '<span class="font-body text-body-sm">Hapus pesan ini?</span>' +
+            '<button type="button" id="confirm-delete-btn" class="px-3 py-1 rounded bg-error text-on-error font-headline text-label-sm">Ya, Hapus</button>' +
+            '<button type="button" id="cancel-delete-btn" class="px-3 py-1 rounded bg-surface text-on-surface border border-outline font-headline text-label-sm">Batal</button>' +
+            "</div>"
+          : '<button type="button" id="delete-msg-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-error text-error font-headline text-label-lg hover:bg-error hover:text-on-error transition-colors">' +
+            '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+            "<span>Hapus Pesan</span>" +
+            "</button>";
+
+      const paragraphs = msg.body
+        .split("\n\n")
+        .map((p) => '<p class="font-body text-body-md text-on-surface max-w-prose text-pretty whitespace-pre-line">' + p + "</p>")
+        .join("");
+
+      detailEl.innerHTML =
+        '<button type="button" id="mobile-back-btn" class="lg:hidden self-start inline-flex items-center gap-2 font-headline text-label-lg text-primary">' +
+        '<span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>' +
+        "<span>Kembali ke Daftar Pesan</span>" +
+        "</button>" +
+        '<div class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-md">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        statusBadge +
+        '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">' +
+        msg.date +
+        "</span>" +
+        "</div>" +
+        '<h2 class="font-headline text-headline-md text-on-surface text-balance">' +
+        msg.subject +
+        "</h2>" +
+        '<div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">' +
+        '<span class="font-headline text-title-md text-on-surface">' +
+        msg.sender +
+        "</span>" +
+        '<span class="font-body text-body-sm text-primary break-all">' +
+        msg.email +
+        "</span>" +
+        "</div>" +
+        "</div>" +
+        '<div class="flex flex-col gap-gutter-md py-2">' +
+        paragraphs +
+        "</div>" +
+        '<div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">' +
+        '<button type="button" id="toggle-read-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-headline text-label-lg hover:bg-deep-brown transition-colors">' +
+        '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' +
+        toggleIcon +
+        "</span>" +
+        "<span>" +
+        toggleLabel +
+        "</span>" +
+        "</button>" +
+        deleteBlock +
+        "</div>";
+
+      const backBtn = document.getElementById("mobile-back-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          mobileShowingDetail = false;
+          syncResponsivePanes();
+        });
+      }
+
+      document.getElementById("toggle-read-btn").addEventListener("click", () => {
+        msg.unread = !msg.unread;
+        updateCounters();
+        renderList();
+        renderDetail();
+      });
+
+      const deleteBtn = document.getElementById("delete-msg-btn");
+      if (deleteBtn) {
+        deleteBtn.addEventListener("click", () => {
+          confirmDeleteId = msg.id;
+          renderDetail();
+        });
+      }
+
+      const confirmBtn = document.getElementById("confirm-delete-btn");
+      if (confirmBtn) {
+        confirmBtn.addEventListener("click", () => {
+          const idx = messages.findIndex((m) => m.id === msg.id);
+          if (idx !== -1) {
+            messages.splice(idx, 1);
+          }
+          confirmDeleteId = null;
+          const remaining = getFilteredMessages();
+          selectedId = remaining.length > 0 ? remaining[0].id : null;
+          mobileShowingDetail = false;
+          syncResponsivePanes();
+          updateCounters();
+          renderList();
+          renderDetail();
+        });
+      }
+
+      const cancelBtn = document.getElementById("cancel-delete-btn");
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+          confirmDeleteId = null;
+          renderDetail();
+        });
+      }
+    }
+
+    function syncResponsivePanes() {
+      const listPane = document.getElementById("message-list-pane");
+      const detailPane = document.getElementById("message-detail-pane");
+      if (mobileShowingDetail) {
+        listPane.classList.add("hidden", "lg:block");
+        detailPane.classList.remove("hidden");
+        detailPane.classList.add("flex");
+      } else {
+        listPane.classList.remove("hidden", "lg:block");
+        detailPane.classList.add("hidden", "lg:flex");
+      }
+    }
+
+    document.querySelectorAll(".filter-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeFilter = tab.getAttribute("data-filter");
+        document.querySelectorAll(".filter-tab").forEach((t) => {
+          t.className =
+            "filter-tab px-3.5 py-2 rounded-sm bg-surface border border-outline-variant text-on-surface font-headline text-label-lg hover:border-primary";
+        });
+        tab.className = "filter-tab px-3.5 py-2 rounded-sm bg-deep-brown text-warm-ivory font-headline text-label-lg";
+        const filtered = getFilteredMessages();
+        if (!filtered.some((m) => m.id === selectedId)) {
+          selectedId = filtered.length > 0 ? filtered[0].id : null;
+        }
+        renderList();
+        renderDetail();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      const filtered = getFilteredMessages();
+      if (!filtered.some((m) => m.id === selectedId)) {
+        selectedId = filtered.length > 0 ? filtered[0].id : null;
+      }
+      renderList();
+      renderDetail();
+    });
+
+    updateCounters();
+    renderList();
+    renderDetail();
+  </script>
+
+
+</body></html>
